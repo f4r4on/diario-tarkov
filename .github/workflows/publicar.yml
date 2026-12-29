@@ -1,0 +1,23 @@
+# Al subir una etiqueta v*, compila el instalador desde el codigo y publica la version con su huella SHA-256.
+name: Publicar
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./compilar.ps1
+      - shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $e = 'dist\Instalar-Diario-de-Tarkov.exe'
+          Move-Item 'dist\Instalar Diario de Tarkov.exe' $e
+          $h = (Get-FileHash $e).Hash
+          gh release create $env:GITHUB_REF_NAME $e --title "Diario de Tarkov $env:GITHUB_REF_NAME" --notes "Descarga Instalar-Diario-de-Tarkov.exe y abrelo. SHA-256: $h"
+          if ($LASTEXITCODE) { exit 1 }
