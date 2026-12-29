@@ -47,6 +47,7 @@ main{padding:26px 28px 40px;max-width:1400px;margin:0 auto;width:100%}
 .panel{background:var(--panel);border:1px solid var(--line);padding:18px;transition:background .3s;min-width:0}
 .panel>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .panel>header span{color:var(--mute);font-size:14px}
+input[readonly]{opacity:.55;cursor:not-allowed}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .seg{display:inline-flex;border:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 13px;color:var(--mute)}
@@ -802,7 +803,7 @@ function raidDlg(id,last){
   <div class="f2"><div class="raidonly">${fld('Mapa',`<select name="map"><option value="">Sin indicar</option>${RMAPS.map(x=>`<option ${x===r.map?'selected':''}>${x}</option>`).join('')}</select>`)}</div>${fld('Fecha y hora',`<input type="datetime-local" name="d" value="${esc(r.d.slice(0,16))}">`,'<small></small>')}</div>
   ${fld('Notas',`<input name="note" maxlength="200" value="${esc(r.note)}">`)}
   ${foot(id?'raiddel':'',id?'':'<button class="btn" value="more">Guardar y apuntar otra</button>')}`,(f,btn)=>{
-    const inv=money(f.inv),got=money(f.got);
+    const inv=f.t==='SCAV'?0:money(f.inv),got=money(f.got);
     if(inv===null)return fail('inv','Escribe un número, por ejemplo 350k o 1.250.000');
     if(got===null)return fail('got','Escribe un número, por ejemplo 350k o 1.250.000');
     if(!inv&&!got&&f.t!=='SCAV')return fail('inv','Indica lo invertido, lo conseguido o ambos');
@@ -813,7 +814,10 @@ function raidDlg(id,last){
   });
   dlg.dataset.id=id||'';calc();
 }
-function calc(){const c=$('#calc');if(!c)return;const f=Object.fromEntries(new FormData($('form',dlg)));
+function calc(){const c=$('#calc');if(!c)return;const F=$('form',dlg),i=F.elements.inv,sc=F.elements.t.value==='SCAV';
+  /* el SCAV sale con equipo prestado: no se invierte nada. Al volver a PMC se recupera lo escrito */
+  if(sc!==i.readOnly){if(sc){i.dataset.v=i.value;i.value='0'}else i.value=i.dataset.v||'';i.readOnly=sc;const n=i.closest('label,.fld,div').querySelector('small');if(n)n.textContent=sc?'Como SCAV siempre es 0':'';if(sc&&document.activeElement===i)F.elements.got.focus()}
+  const f=Object.fromEntries(new FormData(F));
   dlg.querySelectorAll('.raidonly').forEach(e=>{e.style.display=f.t==='Otro'?'none':'grid'});
   const a=money(f.inv),b=money(f.got);c.textContent=a===null||b===null?'Beneficio: revisa las cantidades':'Beneficio: '+sgn(b-a);c.className=a===null||b===null?'muted':cls(b-a)}
 /* configuracion: sale sola la primera vez y se reabre desde Ajustes */

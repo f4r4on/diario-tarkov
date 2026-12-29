@@ -20,8 +20,8 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Diario de Tarkov")]
 [assembly: AssemblyCompany("f4r4on")]
 [assembly: AssemblyDescription("Diario personal para Escape From Tarkov")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
+[assembly: AssemblyFileVersion("1.1.2.0")]
 
 static class Inst {
   const string Nombre = "Diario de Tarkov", Exe = "DiarioTarkov.exe", Lista = "instalado.txt", Clave = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\DiarioDeTarkov";
@@ -97,7 +97,7 @@ static class Inst {
     File.WriteAllLines(Path.Combine(dir, Lista), ahora);
     Acceso(Menu); if (escritorio) Acceso(Escritorio);
     using (var k = Registry.CurrentUser.CreateSubKey(Clave)) {
-      k.SetValue("DisplayName", Nombre); k.SetValue("Publisher", "f4r4on"); k.SetValue("DisplayVersion", "1.1.1"); k.SetValue("DisplayIcon", Path.Combine(dir, Exe)); k.SetValue("InstallLocation", dir);
+      k.SetValue("DisplayName", Nombre); k.SetValue("Publisher", "f4r4on"); k.SetValue("DisplayVersion", "1.1.2"); k.SetValue("DisplayIcon", Path.Combine(dir, Exe)); k.SetValue("InstallLocation", dir);
       k.SetValue("UninstallString", "\"" + Path.Combine(dir, "Desinstalar.exe") + "\""); k.SetValue("QuietUninstallString", "\"" + Path.Combine(dir, "Desinstalar.exe") + "\" /silencioso");
       k.SetValue("EstimatedSize", (int)(tam / 1024), RegistryValueKind.DWord); k.SetValue("NoModify", 1, RegistryValueKind.DWord); k.SetValue("NoRepair", 1, RegistryValueKind.DWord);
     }

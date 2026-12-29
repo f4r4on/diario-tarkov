@@ -19,8 +19,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyProduct("Diario de Tarkov")]
 [assembly: AssemblyCompany("f4r4on")]
 [assembly: AssemblyDescription("Diario personal para Escape From Tarkov")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.1.2.0")]
+[assembly: AssemblyFileVersion("1.1.2.0")]
 
 static class Programa {
   public static uint MsgMostrar, MsgCerrar;
